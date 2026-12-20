@@ -1,0 +1,1003 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+    overflow-x: hidden;
+    background: #321313;
+}
+
+
+/* =========================
+   SOLO PHOTO BACKGROUND
+   USED ON ALL PAGES
+========================= */
+
+.solo-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.solo-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+
+    animation: soloSlideshow 25s infinite;
+}
+
+.bg1 {
+    background-image: url("images/solo1.jpeg");
+    animation-delay: 0s;
+}
+
+.bg2 {
+    background-image: url("images/solo2.jpeg");
+    animation-delay: 5s;
+}
+
+.bg3 {
+    background-image: url("images/solo3.jpeg");
+    animation-delay: 10s;
+}
+
+.bg4 {
+    background-image: url("images/solo4.jpeg");
+    animation-delay: 15s;
+}
+
+.bg5 {
+    background-image: url("images/solo5.jpeg");
+    animation-delay: 20s;
+}
+
+
+@keyframes soloSlideshow {
+
+    0% {
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* Dark overlay */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            rgba(35, 8, 8, 0.58),
+            rgba(35, 8, 8, 0.68)
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    padding: 22px 20px;
+
+    background: rgba(30, 8, 8, 0.45);
+
+    backdrop-filter: blur(8px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 0.95rem;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   HOME
+========================= */
+
+.home-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: calc(100vh - 80px);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 70px 20px;
+}
+
+.small-heading {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-bottom: 18px;
+}
+
+.home-content h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+
+    line-height: 1;
+
+    margin-bottom: 18px;
+
+    text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+.home-content h2 {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: normal;
+}
+
+.cake {
+    font-size: 5rem;
+    margin: 25px 0;
+
+    animation: cakeFloat 2s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.home-message {
+    max-width: 650px;
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+.counter-box {
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 30px;
+
+    margin-bottom: 30px;
+
+    background: rgba(255,255,255,0.12);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+}
+
+.counter-box span {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.counter-box small {
+    margin-top: 4px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-button {
+    display: inline-block;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.9);
+
+    color: #6d2020;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    background: white;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+.link-button {
+    margin-top: 20px;
+}
+
+
+/* =========================
+   GENERAL PAGES
+========================= */
+
+.page-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(1100px, 92%);
+
+    margin: auto;
+
+    padding: 70px 0 100px;
+
+    text-align: center;
+}
+
+.page-content h1,
+.letter-page-content h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+
+    margin-bottom: 18px;
+}
+
+.page-intro {
+    max-width: 700px;
+
+    margin: 0 auto 50px;
+
+    line-height: 1.8;
+
+    font-size: 1.05rem;
+}
+
+
+/* =========================
+   MEMORIES
+========================= */
+
+.memory-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    margin-bottom: 50px;
+}
+
+.memory-card {
+    background: rgba(255,255,255,0.12);
+
+    padding: 14px;
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+    transition: 0.4s;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+.memory-card img {
+    display: block;
+
+    width: 100%;
+
+    height: 330px;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+}
+
+.memory-card p {
+    padding: 16px 5px 5px;
+
+    font-size: 1rem;
+}
+
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline {
+    position: relative;
+
+    max-width: 800px;
+
+    margin: 0 auto 50px;
+
+    text-align: left;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 24px;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: rgba(255,255,255,0.45);
+}
+
+.timeline-item {
+    position: relative;
+
+    display: flex;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.timeline-dot {
+    position: relative;
+
+    z-index: 2;
+
+    min-width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.9);
+
+    color: #7b2222;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.timeline-card {
+    flex: 1;
+
+    padding: 25px;
+
+    background: rgba(255,255,255,0.12);
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(8px);
+}
+
+.timeline-card span {
+    font-size: 0.8rem;
+
+    letter-spacing: 2px;
+
+    opacity: 0.8;
+}
+
+.timeline-card h2 {
+    margin: 8px 0 12px;
+
+    font-size: 1.5rem;
+}
+
+.timeline-card p {
+    line-height: 1.7;
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.video-container {
+    width: min(850px, 100%);
+
+    margin: 0 auto 25px;
+
+    padding: 10px;
+
+    background: rgba(0,0,0,0.35);
+
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.video-container video {
+    display: block;
+
+    width: 100%;
+
+    max-height: 650px;
+
+    border-radius: 14px;
+
+    background: black;
+}
+
+.video-caption {
+    margin-bottom: 25px;
+
+    font-style: italic;
+}
+
+
+/* =========================
+   LETTER PAGE
+========================= */
+
+.letter-page {
+    min-height: 100vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.letter-page-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(900px, 92%);
+
+    margin: auto;
+
+    padding: 70px 0 120px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope-section {
+    margin: 40px 0 60px;
+}
+
+.envelope {
+    position: relative;
+
+    width: 280px;
+    height: 180px;
+
+    margin: 0 auto 30px;
+
+    background: #f2d0c5;
+
+    border-radius: 8px;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.5s;
+}
+
+.envelope-body {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 4rem;
+}
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #dfaaa0;
+
+    z-index: 2;
+
+    transform-origin: top;
+
+    transition: 0.7s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+
+/* =========================
+   LETTER CONTENT
+========================= */
+
+.letter-content {
+    display: none;
+
+    margin-top: 30px;
+
+    animation: letterAppear 1s ease;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+@keyframes letterAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-card {
+    padding: 45px 50px;
+
+    background: #fff8e8;
+
+    color: #5c2929;
+
+    border-radius: 8px;
+
+    text-align: left;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.3);
+
+    line-height: 1.9;
+}
+
+.letter-card p {
+    margin-bottom: 20px;
+}
+
+.letter-greeting {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.letter-ending {
+    font-weight: bold;
+
+    font-size: 1.15rem;
+
+    margin-top: 30px;
+}
+
+.letter-signature {
+    font-family: cursive;
+
+    font-size: 1.2rem;
+
+    text-align: right;
+}
+
+
+/* =========================
+   FINAL NOTE
+========================= */
+
+.final-note {
+    width: min(750px, 90%);
+
+    margin: 80px auto 50px;
+}
+
+.note-paper {
+    position: relative;
+
+    padding: 45px 35px;
+
+    background: #fff8e8;
+
+    color: #5c2929;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.2);
+
+    transform: rotate(-1deg);
+
+    animation: noteAppear 1s ease;
+}
+
+.note-paper h2 {
+    font-family: Georgia, serif;
+
+    font-size: 2rem;
+
+    margin-bottom: 25px;
+}
+
+.note-paper p {
+    font-family: Georgia, serif;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+
+    margin: 15px 0;
+}
+
+.note-ending {
+    font-weight: bold;
+
+    margin-top: 25px !important;
+}
+
+.note-signature {
+    margin-top: 30px;
+
+    font-family: cursive;
+
+    font-size: 1.2rem;
+}
+
+.note-pin {
+    position: absolute;
+
+    top: -15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 28px;
+}
+
+@keyframes noteAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-1deg);
+    }
+}
+
+
+/* =========================
+   CELEBRATION
+========================= */
+
+.celebration-section {
+    margin-top: 70px;
+
+    padding: 50px 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.celebration-section h2 {
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+}
+
+.celebration-section p {
+    margin-bottom: 25px;
+}
+
+.celebration-message {
+    display: none;
+
+    margin: 35px auto 0;
+
+    padding: 30px;
+
+    max-width: 650px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.92);
+
+    color: #8b1e1e;
+
+    font-size: 1.3rem;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.25);
+}
+
+.celebration-message.show {
+    display: block;
+
+    animation: celebrationPop 0.7s ease;
+}
+
+@keyframes celebrationPop {
+
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+
+    top: -30px;
+
+    width: 10px;
+    height: 18px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        gap: 5px;
+
+        padding: 15px 8px;
+
+        flex-wrap: wrap;
+    }
+
+    .navbar a {
+        font-size: 0.78rem;
+
+        padding: 7px 8px;
+    }
+
+    .home-content {
+        padding: 50px 18px;
+    }
+
+    .home-message {
+        font-size: 1rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+    .memory-card img {
+        height: 400px;
+    }
+
+    .timeline::before {
+        left: 19px;
+    }
+
+    .timeline-item {
+        gap: 15px;
+    }
+
+    .timeline-dot {
+        min-width: 40px;
+        height: 40px;
+
+        font-size: 0.9rem;
+    }
+
+    .timeline-card {
+        padding: 18px;
+    }
+
+    .timeline-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .letter-card {
+        padding: 30px 22px;
+
+        font-size: 0.98rem;
+    }
+
+    .envelope {
+        width: 240px;
+        height: 155px;
+    }
+
+    .envelope-flap {
+        border-left-width: 120px;
+        border-right-width: 120px;
+        border-top-width: 85px;
+    }
+
+    .note-paper {
+        padding: 40px 23px;
+    }
+
+    .note-paper h2 {
+        font-size: 1.6rem;
+    }
+
+    .note-paper p {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL SCREENS
+========================= */
+
+@media (max-width: 400px) {
+
+    .navbar a {
+        font-size: 0.7rem;
+
+        padding: 6px;
+    }
+
+    .memory-card img {
+        height: 330px;
+    }
+
+    .envelope {
+        width: 210px;
+        height: 140px;
+    }
+
+    .envelope-flap {
+        border-left-width: 105px;
+        border-right-width: 105px;
+        border-top-width: 75px;
+    }
+
+}
